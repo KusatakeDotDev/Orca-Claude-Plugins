@@ -4,8 +4,9 @@ Claude Code の起動時に、Orca の中で動いているかどうかを 1 文
 
 | 起動した場所 | 伝えること |
 |---|---|
-| Orca の中 | Orca の中にいること、Orca のバージョン、Orca のスキルが入口になること |
-| Orca の外 | Orca の中ではないこと、Orca の機能は Orca を名指しされたときだけ使うこと |
+| Orca の端末、チャット | Orca の中にいること、Orca のバージョン、Orca のスキルが入口になること |
+| Orca の外 | Orca の中ではないこと、Orca のスキルは Orca を名指しされたときだけ使うこと |
+| どちらか判断できない場所 | 何も伝えない |
 
 Orca の使い方は、このプラグインには入っていない。Orca が配るスキルに任せる。[スキルの更新も Orca が行う](https://github.com/stablyai/orca/blob/HEAD/docs/site/content/docs/cli/skills.mdx)。
 
