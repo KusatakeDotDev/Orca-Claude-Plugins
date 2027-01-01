@@ -1,19 +1,11 @@
 #!/usr/bin/env bash
-# Claude Code の SessionStart フック。Orca が起動した端末のときだけ、Orca の中にいることと手引きの在りかを context に入れる。
+# Claude Code の SessionStart フック。Orca の中にいるかどうかだけを、1 文の事実として context に入れる。
 # 目印は Orca 自身のフック（~/.orca/agent-hooks/claude-hook-impl.cmd）と同じ ORCA_PANE_KEY / ORCA_AGENT_PANE。
-# 手引きの本文はここでは出さない。orca skills get orca-cli は 4.5 万文字あり、フックの出力は 10,000 文字を超えると
-# context に入らずファイルに逃がされるため。本文はこのプラグインの orca-cli スキルが、呼ばれたときに CLI から取り出す。
-[ -n "${ORCA_PANE_KEY:-${ORCA_AGENT_PANE:-}}" ] || exit 0
-
-# Orca は WSL などで CLI の実体を ORCA_CLI_COMMAND に入れる。無ければ orca。
-orca_cmd="${ORCA_CLI_COMMAND:-orca}"
-
-cat <<EOF
-# Orca の中で動いている
-
-この Claude Code は Orca が起動した端末で動いている。
-- worktree・端末・リポジトリ・Orca の内蔵ブラウザを操作する、他のエージェントに仕事を引き渡す・連絡するのは \`$orca_cmd\` CLI。実行する前に Skill ツールで \`orca:orca-cli\` スキルを読む。
-- スキルが使えないときは \`$orca_cmd skills get orca-cli\` の出力を一時ファイルに書き出し、Read で読む。4.5 万文字あり、そのまま表示させると途中で切れる。
-- 手引きに出てくる \`ORCA\` は実行ファイルの置き場で、この端末では \`$orca_cmd\` に読み替える。
-EOF
-exit 0
+# 使い方、コマンド名、スキル名、ガイドの大きさは書かない。Orca の更新で古くなるため。
+# 使い方の正本は、Orca が入れて更新するスキルと、そのスキルが取り出す orca skills get のガイド。
+if [ -n "${ORCA_PANE_KEY:-${ORCA_AGENT_PANE:-}}" ]; then
+  echo "This session is running inside Orca ${ORCA_APP_VERSION:-(version unknown)}. The installed Orca skills are the entry point for work involving worktrees, terminals, other agents, or the browser; each one loads the guide that matches this Orca version."
+else
+  # Orca のスキルは Orca の外でも "handoff" などの言葉で選ばれ、Herdr など別の端末のスキルと競合する。
+  echo "This session is not running inside Orca. Orca's worktrees, terminals, and worker agents apply here only when the user names Orca."
+fi

@@ -1,9 +1,13 @@
 # orca (Claude Code plugin)
 
-Orca の中で起動した Claude Code にだけ、`orca` CLI の使い方を教えるプラグイン。
+Claude Code の起動時に、Orca の中で動いているかどうかを 1 文で伝えるプラグイン。Claude が、Orca の中では Orca のスキルを入口に使い、Orca の外では頼まれない限り使わないようにする。
 
-- **SessionStart フック**: `$ORCA_PANE_KEY`（または `$ORCA_AGENT_PANE`）があるときだけ、Orca の中にいることと手引きの在りかを短く伝える。Orca の外では何も出さない。
-- **スキル `orca:orca-cli`**: 呼ばれた時点で `orca skills get orca-cli` を実行し、入っている Orca の手引きを全文読む。`$ORCA_CLI_COMMAND` があれば、`orca` の代わりにその値を実行する。Orca の更新に追随する。
+| 起動した場所 | 伝えること |
+|---|---|
+| Orca の中 | Orca の中にいること、Orca のバージョン、Orca のスキルが入口になること |
+| Orca の外 | Orca の中ではないこと、Orca の機能は Orca を名指しされたときだけ使うこと |
+
+Orca の使い方は、このプラグインには入っていない。Orca が配るスキルに任せる。[スキルの更新も Orca が行う](https://github.com/stablyai/orca/blob/HEAD/docs/site/content/docs/cli/skills.mdx)。
 
 ## インストール
 
@@ -12,35 +16,18 @@ Orca の中で起動した Claude Code にだけ、`orca` CLI の使い方を教
 /plugin install orca@orca-claude-plugins
 ```
 
-## Orca が入れたスキルを止める
+Orca のスキルがまだ無ければ、あわせて入れる。
 
-Orca は `~/.claude/skills/orca-cli` に同じ手引きのスキルを入れる。こちらは Orca の外でも "handoff" などの言葉で選ばれるので、`~/.claude/settings.json` で止める。
-
-```json
-{
-  "skillOverrides": {
-    "orca-cli": "off"
-  }
-}
+```
+orca skills install --skill orca-cli --skill orchestration
 ```
 
-`SKILL.md` を書き換える方法は、`orca skills update` で上書きされるので使わない。
-
-## スキルを確認なしで読ませる
-
-許可モードが default のとき、Claude が `orca:orca-cli` スキルを読むたびに確認が出る。出さないようにするには、`~/.claude/settings.json` の許可ルールに足す。上の `skillOverrides` と同じファイルに書ける。
-
-```json
-{
-  "permissions": {
-    "allow": ["Skill(orca:orca-cli)"]
-  }
-}
-```
-
-スキルの中で手引きを取り出すコマンド（`orca-guide.sh`）は、スキル自身の `allowed-tools` で許可してあるので、別のルールは要らない。
+`~/.claude/settings.json` の `skillOverrides` で Orca のスキルを `"off"` にしていると、Orca の中でも使われない。使うスキルは `"on"` にする。
 
 ## 必要なもの
 
-- `orca` が PATH にあること。`$ORCA_CLI_COMMAND` があれば、PATH の `orca` の代わりにその値を使う
 - `bash`（Windows では Git Bash）
+
+## 開発
+
+案内の文は `hooks/orca-context.sh` にある。コマンド名やガイドの内容は、Orca の更新で古くなるので書かない。
