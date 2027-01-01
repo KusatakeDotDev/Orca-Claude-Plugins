@@ -1,0 +1,16 @@
+{
+  "name": "orca-claude-plugins",
+  "owner": {
+    "name": "KusatakeDotDev"
+  },
+  "plugins": [
+    {
+      "name": "orca",
+      "source": "./",
+      "description": "Claude Code の起動時に、Orca の中で動いているかどうかを伝える。"
+    }
+  ],
+  "metadata": {
+    "description": "Orca と一緒に使う Claude Code 向けのプラグイン。"
+  }
+}

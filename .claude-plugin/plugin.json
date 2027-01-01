@@ -1,0 +1,10 @@
+{
+  "name": "orca",
+  "version": "0.1.0",
+  "description": "Claude Code の起動時に、Orca の中で動いているかどうかを伝える。使い方は Orca が配るスキルに任せる。",
+  "license": "MIT",
+  "repository": "https://github.com/KusatakeDotDev/Orca-Claude-Plugins",
+  "author": {
+    "name": "KusatakeDotDev"
+  }
+}
